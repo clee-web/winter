@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation</title>
+
+<style>
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #1e40af;
+  --bg-light: #f8fafc;
+  --surface: white;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --font-size-base: clamp(14px, 4vw, 16px);
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 3rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  padding: 1rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+/* A4 page */
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Letterhead image */
+.bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 0 2px 4px rgba(37,99,235,0.2);
+}
+
+/* Info */
+.info {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  background: rgba(255,255,255,0.7);
+  padding: var(--spacing-md);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+}
+
+.info div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-base);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: var(--spacing-md);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--surface);
+}
+
+th {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: var(--spacing-sm);
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(13px, 3.5vw, 15px);
+}
+
+td {
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+tr:nth-child(even) {
+  background: rgba(37,99,235,0.02);
+}
+
+tr:hover {
+  background: rgba(37,99,235,0.05);
+}
+
+/* Total */
+.total {
+  margin-top: var(--spacing-lg);
+  text-align: right;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 700;
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-md) 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+input {
+  flex: 1;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  padding: 0.25rem 0;
+  font-size: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+input:focus {
+  border-bottom-color: var(--primary-color);
+  box-shadow: 0 2px 4px rgba(37,99,235,0.1);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: var(--spacing-lg) auto;
+  max-width: 210mm;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: var(--spacing-sm) 2rem;
+  border: none;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    padding: 0.5rem;
+  }
+  
+  .page {
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+  
+  .content {
+    padding: 2rem 1rem 4rem;
+  }
+  
+  .info {
+    grid-template-columns: 1fr;
+  }
+  
+  th, td {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Print - optimized single page */
+@media print {
+    .controls {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        padding: 0 !important;
+    }
+
+    .page {
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-inside: avoid !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: none !important;
+        min-height: 297mm !important;
+    }
+
+    .content {
+        padding: 70px 15px 30px 15px !important;
+        font-size: 0.85em !important;
+    }
+
+    .title {
+        font-size: 18px !important;
+        margin-top: 120px !important;
+        margin-bottom: 8px !important;
+        background: none !important;
+        -webkit-text-fill-color: #000 !important;
+        text-shadow: none !important;
+    }
+
+    .info {
+        gap: 2px !important;
+        margin-bottom: 8px !important;
+        padding: 0 !important;
+        background: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .info div {
+        margin: 2px 0 !important;
+        font-size: 11px !important;
+        gap: 0.25rem !important;
+    }
+
+    .info div[style*="text-transform"] {
+        font-weight: 700 !important;
+        font-size: 12px !important;
+    }
+
+    table {
+        font-size: 9px !important;
+        margin-top: 8px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    th, td {
+        padding: 3px !important;
+        border: 1px solid #333 !important;
+    }
+
+    th {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+    }
+
+    .total {
+        font-size: 13px !important;
+        margin-top: 8px !important;
+        padding: 0 !important;
+    }
+
+    input {
+        border: none !important;
+        font-size: inherit !important;
+        background: transparent !important;
+        -webkit-appearance: textfield !important;
+        color: inherit !important;
+    }
+
+    .bg {
+        opacity: 1 !important;
+    }
+
+    * {
+        color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+    <button onclick="addRow()">➕ Add Item</button>
+    <button onclick="printPDF()">📄 Print / Save PDF</button>
+</div>
+
+<div class="page">
+    
+    <!-- LETTERHEAD IMAGE -->
+    <img src="letterhead.jpg" class="bg">
+
+    <div class="content">
+
+        <div class="title">QUOTATION</div>
+
+        <div class="info">
+            <div>Date: <input type="date"></div>
+            <div>To: <input type="text" placeholder="Client name"></div>
+            <div>Manager</div>
+            <div>City: <input type="text" placeholder="City"></div>
+            <div>Dear Sir/Madam,</div>
+            <div style="font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 0.25rem; display: inline-block;">We are pleased to submit our quotation for the following items:</div>
+        </div>
+
+        <table id="items">
+            <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </table>
+
+        <div class="total">
+            Grand Total: KES <span id="grandTotal">0</span>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function addRow() {
+    let table = document.getElementById("items");
+    let row = table.insertRow();
+
+    row.innerHTML = `
+        <td><input type="text" placeholder="Item description"></td>
+        <td><input type="number" value="1" min="0" onchange="calc()"></td>
+        <td><input type="number" value="0" min="0" step="0.01" onchange="calc()"></td>
+        <td class="amount">0</td>
+    `;
+    calc();
+}
+
+function calc() {
+    let rows = document.querySelectorAll("#items tr");
+    let total = 0;
+
+    rows.forEach((row, index) => {
+        if (index === 0) return;
+
+        let qtyEl = row.cells[1]?.children[0];
+        let priceEl = row.cells[2]?.children[0];
+        if (!qtyEl || !priceEl) return;
+
+        let qty = parseFloat(qtyEl.value) || 0;
+        let price = parseFloat(priceEl.value) || 0;
+        let amount = qty * price;
+        row.cells[3].textContent = amount.toLocaleString('en-KE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        total += amount;
+    });
+
+    document.getElementById("grandTotal").textContent = total.toLocaleString('en-KE', {minimumFractionDigits: 2});
+}
+
+// Initial row
+addRow();
+
+// Smart print
+function printPDF() {
+  // Always use direct window.print() to preserve form state
+  window.print();
+}
+</script>
+
+</body>
+</html>
